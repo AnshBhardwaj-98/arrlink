@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const engagements = [
@@ -9,21 +9,23 @@ const engagements = [
 
 export default function WorkingTogetherSection() {
   return (
-    <section id="working-together" className="section wrap">
-      <div className="section-heading">
-        <div><p className="eyebrow">A CLEAR PLACE TO START</p><h2>You don’t need a huge project.<br />Just a useful next step.</h2></div>
-        <p>For US founders and businesses looking for a development partner. Start with a focused scope, then decide what comes next.</p>
+    <section id="working-together" className="wrap section-gap">
+      <div className="split-head on-canvas reveal">
+        <p className="dot-label">A clear place to start</p>
+        <h2>You don’t need a huge project. Just a useful next step.</h2>
       </div>
       <div className="engagement-grid">
         {engagements.map(item => (
-          <article className="engagement-card" key={item.id}>
-            <p className="engagement-audience">{item.audience}</p><h3>{item.title}</h3><p>{item.description}</p>
-            <ul>{item.deliverables.map(deliverable => <li key={deliverable}><Check size={17} aria-hidden="true" /><span>{deliverable}</span></li>)}</ul>
-            <Link to={`/contact?project=${item.id}`} className="text-link">Discuss this project <ArrowUpRight size={17} /></Link>
+          <article className="engagement-card reveal" key={item.id}>
+            <p className="engagement-audience">{item.audience}</p>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul>{item.deliverables.map(d => <li key={d}><Check size={17} aria-hidden="true" /><span>{d}</span></li>)}</ul>
+            <Link to={`/contact?project=${item.id}`} className="text-link">Discuss this project <ArrowRight size={17} /></Link>
           </article>
         ))}
       </div>
-      <div className="collaboration-note">
+      <div className="collaboration-note reveal">
         <div><h3>Working together across time zones</h3><p>Share your US time zone and preferred meeting hours. We’ll agree on a communication window, written updates, and review milestones before kickoff.</p></div>
         <div><h3>Know what you’re agreeing to</h3><p>Ask for a written scope covering deliverables, USD pricing, payment milestones, code ownership, and support. The proposal is where we agree on those details.</p></div>
       </div>

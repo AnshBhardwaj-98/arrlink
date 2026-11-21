@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -7,7 +7,6 @@ import JsonLd from "@/components/JsonLd";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import { ProjectCard } from "@/components/ProjectsSection";
-import { SectionHeader, LinkCard } from "@/components/PageBlocks";
 import NotFound from "./NotFound";
 import { serviceBySlug, services } from "@/content/services";
 import { projectById } from "@/content/projects";
@@ -25,7 +24,7 @@ const ServiceDetail = () => {
   const otherServices = services.filter((s) => s.slug !== service.slug);
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -54,87 +53,76 @@ const ServiceDetail = () => {
       <Navbar />
       <main id="main-content">
         {/* Hero */}
-        <section className="relative pt-36 pb-24 px-6 overflow-hidden">
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4">
+        <section className="wrap page-top">
+          <div className="panel service-hero">
             <Breadcrumbs items={[{ label: "Services", to: "/services" }, { label: service.name, to: `/services/${service.slug}` }]} />
-            <h1 className="max-w-5xl text-4xl md:text-6xl lg:text-7xl leading-[1.04] text-foreground font-display font-bold tracking-tighter text-balance mb-7">
-              {service.h1}{" "}
-              <span className="font-serif font-normal text-[1.08em]">{service.h1Accent}</span>
-            </h1>
-            <p className="max-w-2xl text-foreground/60 text-base md:text-xl leading-relaxed mb-10">{service.summary}</p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md bg-foreground text-background text-xs tracking-[0.2em] uppercase font-bold hover:bg-foreground/85 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <span>Book a Free Strategy Call</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-              </Link>
-              <a
-                href="#what-we-build"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md border border-foreground/20 text-foreground text-xs tracking-[0.2em] uppercase font-bold hover:border-foreground/50 hover:bg-foreground/[0.04] transition-all duration-300"
-              >
-                What We Build
-              </a>
+            <h1 className="page-title">{service.h1} {service.h1Accent}</h1>
+            <p className="lead">{service.summary}</p>
+            <div className="button-row">
+              <Link to="/contact" className="button">Book a free strategy call <ArrowUpRight size={17} /></Link>
+              <a href="#what-we-build" className="button button-soft">What we build</a>
             </div>
           </div>
         </section>
 
         {/* Overview */}
-        <section className="relative py-24 px-6 bg-surface-container-low border-y border-foreground/10">
-          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20">
-            <SectionHeader marker="Overview" title={`${service.name} services`} accent="that ship." />
-            <div className="space-y-6 text-foreground/70 text-base md:text-lg leading-relaxed">
-              {service.intro.map((p) => (
-                <p key={p.slice(0, 32)}>{p}</p>
-              ))}
+        <section className="wrap section-gap">
+          <div className="panel reveal split-head">
+            <p className="dot-label">Overview</p>
+            <div>
+              {service.intro.map((p) => <p className="copy" key={p.slice(0, 32)}>{p}</p>)}
             </div>
           </div>
         </section>
 
         {/* Deliverables */}
-        <section id="what-we-build" className="relative py-28 px-6 scroll-mt-20">
-          <div className="max-w-7xl mx-auto px-4">
-            <SectionHeader marker="What We Build" title={`Our ${service.name.toLowerCase()}`} accent="capabilities." className="mb-14 max-w-3xl" />
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.deliverables.map((d) => (
-                <div key={d.title} className="p-7 md:p-8 rounded-2xl border border-foreground/10 bg-surface-container/40">
-                  <h3 className="text-xl font-display font-bold text-foreground tracking-tight mb-3">{d.title}</h3>
-                  <p className="text-foreground/60 text-sm leading-relaxed">{d.desc}</p>
-                </div>
-              ))}
-            </div>
+        <section id="what-we-build" className="wrap section-gap">
+          <div className="split-head on-canvas reveal">
+            <p className="dot-label">What we build</p>
+            <h2>What’s included.</h2>
+          </div>
+          <div className="feature-grid">
+            {service.deliverables.map((d, i) => (
+              <article key={d.title} className="feature-card reveal">
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{d.title}</h3>
+                <p>{d.desc}</p>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* Use cases */}
-        <section className="relative py-28 px-6 bg-surface-container-low border-y border-foreground/10">
-          <div className="max-w-7xl mx-auto px-4">
-            <SectionHeader marker="Use Cases" title="Where it" accent="pays off." className="mb-14 max-w-3xl" />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-foreground/10 rounded-2xl overflow-hidden border border-foreground/10">
+        <section className="wrap section-gap">
+          <div className="panel reveal">
+            <div className="split-head">
+              <p className="dot-label">Use cases</p>
+              <h2>Where it pays off.</h2>
+            </div>
+            <div className="feature-grid four">
               {service.useCases.map((u) => (
-                <div key={u.title} className="bg-background p-7">
-                  <h3 className="text-lg font-display font-bold text-foreground tracking-tight mb-2">{u.title}</h3>
-                  <p className="text-foreground/55 text-sm leading-relaxed">{u.desc}</p>
-                </div>
+                <article key={u.title} className="feature-card soft">
+                  <h3>{u.title}</h3>
+                  <p>{u.desc}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
         {/* Process */}
-        <section className="relative py-28 px-6">
-          <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20 items-start">
-            <SectionHeader marker="How We Deliver" title="From kickoff to" accent="production." className="lg:sticky lg:top-32" />
-            <ol className="border-t border-foreground/10">
+        <section className="wrap section-gap">
+          <div className="panel reveal">
+            <div className="split-head">
+              <p className="dot-label">How we deliver</p>
+              <h2>From kickoff to production.</h2>
+            </div>
+            <ol className="service-rows">
               {service.process.map((step, i) => (
-                <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 py-7 border-b border-foreground/10">
-                  <span className="text-sm font-display font-bold text-foreground/35 tabular-nums pt-1">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-display font-bold text-foreground tracking-tight mb-2">{step.title}</h3>
-                    <p className="text-foreground/60 leading-relaxed">{step.desc}</p>
-                  </div>
+                <li key={step.title} className="service-row static">
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="name">{step.title}</span>
+                  <span className="summary">{step.desc}</span>
                 </li>
               ))}
             </ol>
@@ -142,37 +130,38 @@ const ServiceDetail = () => {
         </section>
 
         {/* Why us + stack */}
-        <section className="relative py-28 px-6 bg-surface-container-low border-y border-foreground/10">
-          <div className="max-w-7xl mx-auto px-4">
-            <SectionHeader marker="Why ArrLink" title="Why teams choose" accent="ArrLink." className="mb-14 max-w-4xl" />
-            <div className="grid md:grid-cols-3 gap-6 mb-20">
-              {service.whyUs.map((w) => (
-                <div key={w.title} className="p-7 md:p-8 rounded-2xl border border-foreground/10 bg-background">
-                  <Check className="w-5 h-5 text-primary mb-5" strokeWidth={2} aria-hidden />
-                  <h3 className="text-xl font-display font-bold text-foreground tracking-tight mb-3">{w.title}</h3>
-                  <p className="text-foreground/60 text-sm leading-relaxed">{w.desc}</p>
-                </div>
-              ))}
-            </div>
-            <h2 className="text-[10px] md:text-xs tracking-[0.35em] uppercase font-medium text-foreground/45 mb-6">Technology stack</h2>
-            <ul className="flex flex-wrap gap-2.5">
-              {service.stack.map((t) => (
-                <li key={t} className="px-3.5 py-2 rounded-md border border-foreground/10 bg-background text-sm font-medium text-foreground/75">{t}</li>
-              ))}
+        <section className="wrap section-gap">
+          <div className="split-head on-canvas reveal">
+            <p className="dot-label">Why ArrLink</p>
+            <h2>Why teams choose ArrLink.</h2>
+          </div>
+          <div className="feature-grid">
+            {service.whyUs.map((w) => (
+              <article key={w.title} className="feature-card reveal">
+                <Check size={22} strokeWidth={1.75} aria-hidden />
+                <h3>{w.title}</h3>
+                <p>{w.desc}</p>
+              </article>
+            ))}
+          </div>
+          <div className="panel reveal stack-panel">
+            <p className="dot-label">Technology we often use</p>
+            <ul className="technology-tags">
+              {service.stack.map((t) => <li key={t}>{t}</li>)}
             </ul>
+            <p className="section-footnote">Examples, not limits. We work with the languages, frameworks and databases your product already uses.</p>
           </div>
         </section>
 
         {/* Related work */}
         {work.length > 0 && (
-          <section className="relative py-28 px-6">
-            <div className="max-w-7xl mx-auto px-4">
-              <SectionHeader marker="Related Work" title="Proof in" accent="production." className="mb-14 max-w-3xl" />
-              <div className="grid md:grid-cols-2 gap-6">
-                {work.map((p, i) => (
-                  <ProjectCard key={p.id} p={p} index={i} />
-                ))}
-              </div>
+          <section className="wrap section-gap">
+            <div className="split-head on-canvas reveal">
+              <p className="dot-label">Related work</p>
+              <h2>Proof in production.</h2>
+            </div>
+            <div className="panel work-list">
+              {work.map((p, i) => <ProjectCard key={p.id} p={p} index={i} />)}
             </div>
           </section>
         )}
@@ -180,15 +169,19 @@ const ServiceDetail = () => {
         <FAQSection faqs={service.faqs} />
 
         {/* Internal links */}
-        <section className="relative py-24 px-6 bg-surface-container-low border-t border-foreground/10">
-          <div className="max-w-7xl mx-auto px-4 grid gap-14">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground tracking-tight mb-6">Explore other services</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {otherServices.map((s) => (
-                  <LinkCard key={s.slug} to={`/services/${s.slug}`} title={s.name} />
-                ))}
-              </div>
+        <section className="wrap section-gap">
+          <div className="panel reveal">
+            <div className="split-head">
+              <p className="dot-label">More services</p>
+              <h2>Explore other services.</h2>
+            </div>
+            <div className="service-rows">
+              {otherServices.map((s, i) => (
+                <Link to={`/services/${s.slug}`} key={s.slug} className="service-row">
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="name">{s.name}<ArrowRight size={24} strokeWidth={1.5} /></span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

@@ -1,17 +1,83 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-const links = [{ to: "/services", label: "Services" }, { to: "/#technology", label: "Technology" }, { to: "/#work", label: "Our work" }, { to: "/about", label: "About us" }, { to: "/blog", label: "Blog" }];
+
+const links = [
+  { to: "/services", label: "Services" },
+  { to: "/#work", label: "Our work" },
+  { to: "/#technology", label: "Technology" },
+  { to: "/about", label: "About us" },
+  { to: "/blog", label: "Blog" },
+];
+
 export default function Navbar() {
-    const [open, setOpen] = useState(false);
-    const { pathname, hash } = useLocation();
-    useEffect(() => { setOpen(false); }, [pathname, hash]);
-    useEffect(() => { const close = (e: KeyboardEvent) => { if (e.key === "Escape")
-        setOpen(false); }; document.addEventListener("keydown", close); return () => document.removeEventListener("keydown", close); }, []);
-    return <><a className="skip-link" href="#main-content">Skip to content</a><header className="site-header"><div className="wrap nav-inner">
-    <Link to="/" className="wordmark" aria-label="ArrLink home"><img className="brand-logo" src="/brand-mark.svg" width="35" height="35" alt="" />arrlink<span className="brand-dot">.</span></Link>
-    <nav className="desktop-nav" aria-label="Main navigation">{links.map(l => <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined}>{l.label}</Link>)}</nav>
-    <Link to="/contact" className="button nav-cta">Let’s talk <ArrowUpRight size={17}/></Link>
-    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X /> : <Menu />}</button>
-  </div>{open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{links.map(l => <Link onClick={() => setOpen(false)} key={l.to} to={l.to}>{l.label}</Link>)}<Link to="/contact">Let’s talk ↗</Link></nav>}</header></>;
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => { setOpen(false); }, [pathname, hash]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+        <div className="wrap">
+          <div className="nav-inner">
+            <Link to="/" className="wordmark" aria-label="ArrLink home">
+              <img className="brand-logo" src="/brand-mark.svg" width="32" height="32" alt="" />
+              arrlink<span className="brand-dot">.</span>
+            </Link>
+            <nav className="desktop-nav" aria-label="Main navigation">
+              {links.map(l => (
+                <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined}>{l.label}</Link>
+              ))}
+            </nav>
+            <div className="nav-actions">
+              <button
+                className="circle-button"
+                onClick={() => setOpen(!open)}
+                aria-label={open ? "Close menu" : "Open menu"}
+                aria-expanded={open}
+                aria-controls="site-menu"
+              >
+                {open ? <X size={18} /> : <Menu size={18} />}
+              </button>
+              <Link to="/contact" className="button button-soft nav-cta">Let’s talk <ArrowUpRight size={17} /></Link>
+            </div>
+          </div>
+          {open && (
+            <div id="site-menu" className="menu-panel">
+              <nav aria-label="Site menu">
+                {[{ to: "/", label: "Home" }, ...links, { to: "/contact", label: "Contact" }].map((l, i) => (
+                  <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
+                    <span>0{i + 1}</span>{l.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="menu-aside">
+                <p>Custom software, SaaS products and practical AI for founders and growing businesses.</p>
+                <div>
+                  <p className="eyebrow">Say hello</p>
+                  <a className="email" href="mailto:info@arrlink.com">info@arrlink.com</a>
+                </div>
+                <Link to="/contact" className="button" onClick={() => setOpen(false)}>Start a conversation <ArrowUpRight size={17} /></Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </header>
+    </>
+  );
 }

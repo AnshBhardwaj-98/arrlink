@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -84,7 +84,7 @@ const Article = ({ post }: { post: PostMeta }) => {
   const related = relatedPosts(post);
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -111,10 +111,9 @@ const Article = ({ post }: { post: PostMeta }) => {
       <Navbar />
       <main id="main-content">
         <article>
-          <header className="relative overflow-hidden px-6 pb-14 pt-36">
-
-            <div className="relative z-10 mx-auto max-w-6xl px-4">
-              <div className="max-w-4xl">
+          <header className="wrap page-top">
+            <div className="panel service-hero">
+              <div>
                 <Breadcrumbs
                   items={[
                     { label: "Blog", to: "/blog" },
@@ -129,14 +128,10 @@ const Article = ({ post }: { post: PostMeta }) => {
                     { label: post.title, to: `/blog/${post.slug}` },
                   ]}
                 />
-                <h1 className="mb-6 text-balance font-display text-3xl font-bold leading-[1.08] tracking-tighter text-foreground md:text-5xl lg:text-6xl">
-                  {post.title}
-                </h1>
-                <p className="mb-8 max-w-3xl text-base leading-relaxed text-foreground/65 md:text-xl">
-                  {post.description}
-                </p>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.2em] text-foreground/50">
-                  <span className="text-foreground/75">{post.author}</span>
+                <h1 className="page-title post-title">{post.title}</h1>
+                <p className="lead">{post.description}</p>
+                <div className="post-meta">
+                  <span className="dot-label">{post.author}</span>
                   <span aria-hidden>·</span>
                   <time dateTime={post.date}>{formatDate(post.date)}</time>
                   {post.updated && post.updated !== post.date && (
@@ -157,9 +152,9 @@ const Article = ({ post }: { post: PostMeta }) => {
             </div>
           </header>
 
-          <div className="relative px-6 pb-20">
-            <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
-              <div className="min-w-0 max-w-3xl">
+          <div className="wrap section-gap">
+            <div className="post-layout">
+              <div className="panel post-body">
                 {html === null ? (
                   <div
                     aria-busy="true"
@@ -184,45 +179,26 @@ const Article = ({ post }: { post: PostMeta }) => {
                 )}
 
                 {category && (
-                  <aside className="mt-16 rounded-2xl border border-foreground/10 bg-surface-container/50 p-7 md:p-9">
-                    <p className="section-marker mb-4">
-                      <span className="h-px w-6 bg-foreground/40" />
-                      <span>Work with ArrLink</span>
-                    </p>
-                    <p className="mb-6 font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-                      Planning something like this? We build it.
-                    </p>
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      <Link
-                        to="/contact"
-                        className="group inline-flex items-center justify-center gap-2 rounded-md bg-foreground px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-background transition-all duration-300 hover:bg-foreground/85"
-                      >
-                        Book a free strategy call
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                      <Link
-                        to={category.link.to}
-                        className="inline-flex items-center justify-center gap-2 rounded-md border border-foreground/20 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-foreground transition-all duration-300 hover:border-foreground/50"
-                      >
-                        {category.link.label}
-                      </Link>
+                  <aside className="post-cta">
+                    <p className="dot-label">Work with ArrLink</p>
+                    <p className="post-cta-title">Planning something like this? We build it.</p>
+                    <div className="button-row">
+                      <Link to="/contact" className="button">Book a free strategy call <ArrowUpRight size={17} /></Link>
+                      <Link to={category.link.to} className="button button-light">{category.link.label} <ArrowRight size={17} /></Link>
                     </div>
                   </aside>
                 )}
               </div>
 
               {post.headings.length > 2 && (
-                <nav aria-label="On this page" className="hidden lg:block">
-                  <div className="sticky top-28">
-                    <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.3em] text-foreground/45">
-                      On this page
-                    </p>
-                    <ol className="space-y-2.5 border-l border-foreground/10">
+                <nav aria-label="On this page" className="post-toc">
+                  <div>
+                    <p className="dot-label">On this page</p>
+                    <ol>
                       {post.headings.map((h) => (
                         <li key={h.id}>
                           <a
                             href={`#${h.id}`}
-                            className="-ml-px block border-l border-transparent pl-4 text-sm leading-snug text-foreground/55 transition-colors hover:border-foreground/50 hover:text-foreground"
                           >
                             {h.text}
                           </a>
@@ -240,16 +216,13 @@ const Article = ({ post }: { post: PostMeta }) => {
         {post.faqs.length > 0 && <FAQSection faqs={post.faqs} />}
 
         {related.length > 0 && (
-          <section className="relative border-t border-foreground/10 bg-surface-container-low px-6 py-24">
-            <div className="mx-auto max-w-7xl px-4">
-              <h2 className="mb-10 font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-                Keep reading
-              </h2>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {related.map((p) => (
-                  <BlogCard key={p.slug} post={p} />
-                ))}
-              </div>
+          <section className="wrap section-gap">
+            <div className="split-head on-canvas reveal">
+              <p className="dot-label">Keep reading</p>
+              <h2>More notes from the team.</h2>
+            </div>
+            <div className="blog-grid three">
+              {related.map((p) => <BlogCard key={p.slug} post={p} />)}
             </div>
           </section>
         )}

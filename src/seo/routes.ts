@@ -41,7 +41,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   "/services": {
     title: "Custom Software, SaaS & AI Development Services | ArrLink",
     description:
-      "Explore ArrLink's AI and software development services: AI agent development, AI MVP development, generative AI, custom software and SaaS development.",
+      "Explore ArrLink's AI and software development services: AI agent development, AI MVP development, generative AI, custom software, SaaS development and SEO services.",
   },
   ...Object.fromEntries(
     services.map((s) => [`/services/${s.slug}`, { title: s.metaTitle, description: s.metaDescription }]),

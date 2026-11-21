@@ -63,11 +63,11 @@ export const projects: Project[] = [
   {
     id: "sharda-fake-reviews",
     client: "Sharda University",
-    title: "ML fake-review detection",
+    title: "Marketplace review classification from cybersecurity logs",
     category: "Cybersecurity ML",
     description:
-      "A fake-review detection system driven by network-traffic analysis that exceeded the research team's academic benchmarks.",
-    stack: ["Traffic analysis", "Classification", "Research tooling"],
+      "A review on screen can be faked; the activity behind it is much harder to fake. This system classifies marketplace reviews as genuine or fake using cybersecurity logs and user-activity tracking, not the review text alone.",
+    stack: ["Security log analysis", "User activity tracking", "Review classification"],
   },
 ];
 

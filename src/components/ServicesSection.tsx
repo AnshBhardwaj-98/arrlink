@@ -1,4 +1,25 @@
-import { Code2, Layers, Sparkles, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-const capabilities = [{ icon: Code2, title: "Custom software", desc: "Customer portals, internal dashboards, CRM and ERP integrations, and web applications that fit the way your business works.", tags: "WEB APPLICATIONS · BUSINESS SYSTEMS", slug: "custom-software-development" }, { icon: Layers, title: "MVPs & SaaS products", desc: "MVPs and SaaS applications with user accounts, subscriptions, admin tools, and the core features your first customers need.", tags: "PRODUCT DEVELOPMENT · CLOUD", slug: "saas-development" }, { icon: Sparkles, title: "AI & automation", desc: "Support assistants, document processing, email-to-system workflows, and AI features connected to your business data.", tags: "AI AGENTS · WORKFLOW AUTOMATION", slug: "ai-agent-development" }];
-export default function ServicesSection() { return <section id="services" className="section wrap"><div className="section-heading"><div><p className="eyebrow">01 / WHAT WE DO</p><h2>What can we<br />build for your business?</h2></div><p>Practical software for real business needs.<br />Here’s what that looks like in a project.</p></div><div className="service-grid">{capabilities.map((s, i) => <Link to={`/services/${s.slug}`} key={s.slug} className="service-card"><div className="card-top"><s.icon size={29} strokeWidth={1.5}/><span>0{i + 1}</span></div><h3>{s.title}</h3><p>{s.desc}</p><div className="card-bottom"><span>{s.tags}</span><ArrowUpRight size={22}/></div></Link>)}</div><Link to="/services" className="text-link section-link">Explore all services <ArrowUpRight size={17}/></Link></section>; }
+import { services } from "@/content/services";
+
+export default function ServicesSection() {
+  return (
+    <section id="services" className="wrap section-gap">
+      <div className="panel reveal">
+        <div className="split-head">
+          <p className="dot-label">Our services</p>
+          <h2>Everything your product needs to launch and grow — under one roof.</h2>
+        </div>
+        <div className="service-rows">
+          {services.map((s, i) => (
+            <Link to={`/services/${s.slug}`} key={s.slug} className="service-row">
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="name">{s.name}<ArrowRight size={24} strokeWidth={1.5} /></span>
+            </Link>
+          ))}
+        </div>
+        <div className="center-row"><Link to="/services" className="button">All services <ArrowUpRight size={17} /></Link></div>
+      </div>
+    </section>
+  );
+}

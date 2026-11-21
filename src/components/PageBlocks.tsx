@@ -36,7 +36,7 @@ export const SectionHeader = ({
 export const LinkCard = ({ to, title, desc }: { to: string; title: string; desc?: string }) => (
   <Link
     to={to}
-    className="group flex items-start justify-between gap-4 p-5 rounded-xl border border-foreground/10 bg-background hover:border-foreground/30 hover:-translate-y-0.5 transition-all duration-300"
+    className="group flex items-start justify-between gap-4 p-7 rounded-3xl bg-card hover:-translate-y-1 transition-all duration-500"
   >
     <span>
       <span className="block font-display font-bold text-foreground tracking-tight">{title}</span>

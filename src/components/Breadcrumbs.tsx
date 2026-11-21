@@ -21,13 +21,13 @@ const Breadcrumbs = ({ items }: { items: Crumb[] }) => {
           })),
         }}
       />
-      <nav aria-label="Breadcrumb" className="mb-10">
-        <ol className="flex flex-wrap items-center gap-1.5 text-[10px] md:text-xs tracking-[0.2em] uppercase font-medium text-foreground/45">
+      <nav aria-label="Breadcrumb" className="mb-8">
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground/50">
           {all.map((c, i) => (
             <li key={c.to} className="flex items-center gap-1.5">
               {i > 0 && <ChevronRight className="w-3 h-3 text-foreground/30" aria-hidden />}
               {i === all.length - 1 ? (
-                <span aria-current="page" className="text-foreground/70">{c.label}</span>
+                <span aria-current="page" className="text-foreground">{c.label}</span>
               ) : (
                 <Link to={c.to} className="hover:text-foreground transition-colors">{c.label}</Link>
               )}

@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import CTASection from "@/components/CTASection";
-import { LinkCard } from "@/components/PageBlocks";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/content/services";
 import { useSEO } from "@/hooks/use-seo";
 import { SITE_URL } from "@/seo/routes";
@@ -14,7 +15,7 @@ const ServicesHub = () => {
   useSEO("/services");
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -30,20 +31,26 @@ const ServicesHub = () => {
       />
       <Navbar />
       <main id="main-content">
-        <section className="relative pt-36 pb-28 px-6 overflow-hidden">
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4">
+        <section className="wrap page-top">
+          <div className="panel service-hero">
             <Breadcrumbs items={[{ label: "Services", to: "/services" }]} />
-            <h1 className="max-w-5xl text-4xl md:text-6xl lg:text-7xl leading-[1.04] text-foreground font-display font-bold tracking-tighter text-balance mb-7">
-              Software that works{" "}
-              <span className="font-serif font-normal text-[1.08em]">for you.</span>
-            </h1>
-            <p className="max-w-2xl text-foreground/60 text-base md:text-xl leading-relaxed mb-16">
-              From a focused first release to the platform behind your business. We help you plan, design, build and improve software, with a clear path from idea to launch.
-            </p>
-            <div className="grid md:grid-cols-2 gap-4">
-              {services.map((s) => (
-                <LinkCard key={s.slug} to={`/services/${s.slug}`} title={s.name} desc={s.summary} />
+            <h1 className="page-title">Software that works for you.</h1>
+            <p className="lead">From a focused first release to the platform behind your business. We help you plan, design, build and improve software, with a clear path from idea to launch.</p>
+          </div>
+        </section>
+        <section className="wrap section-gap">
+          <div className="panel reveal">
+            <div className="split-head">
+              <p className="dot-label">Our services</p>
+              <h2>Everything your product needs to launch and grow, under one roof.</h2>
+            </div>
+            <div className="service-rows">
+              {services.map((s, i) => (
+                <Link to={`/services/${s.slug}`} key={s.slug} className="service-row">
+                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="name">{s.name}<ArrowRight size={24} strokeWidth={1.5} /></span>
+                  <span className="summary">{s.summary}</span>
+                </Link>
               ))}
             </div>
           </div>

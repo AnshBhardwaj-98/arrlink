@@ -14,7 +14,7 @@ description: "What AI agent development really costs in 2026, what drives the pr
 # The one search phrase this article is written to rank for.
 keyword: "AI agent development cost"
 
-# One of: ai-agents, generative-ai, mvp, custom-software, saas, manufacturing
+# One of: ai-agents, generative-ai, mvp, custom-software, saas, manufacturing, seo
 # (src/content/blog/categories.ts). Decides which service page the article promotes.
 category: ai-agents
 

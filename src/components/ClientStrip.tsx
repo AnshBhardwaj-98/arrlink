@@ -2,14 +2,29 @@ const clients = [
   { name: "Synergylabs", detail: "Imagine.bo · AI app builder" },
   { name: "Krinos AI", detail: "Dental diagnostics platform" },
   { name: "Mythyaverse", detail: "ECG prediction system" },
-  { name: "Sharda University", detail: "ML research tooling" },
+  { name: "Sharda University", detail: "Fake-review detection" },
 ];
 
 export default function ClientStrip() {
-  return <section className="client-strip" aria-labelledby="clients-heading">
-    <div className="wrap">
-      <p className="eyebrow" id="clients-heading">CLIENTS WE’VE BUILT FOR</p>
-      <ul>{clients.map(client => <li key={client.name}><strong>{client.name}</strong><span>{client.detail}</span></li>)}</ul>
-    </div>
-  </section>;
+  const loop = [...clients, ...clients, ...clients];
+  return (
+    <section className="wrap section-gap" aria-labelledby="clients-heading">
+      <div className="panel reveal">
+        <div className="split-head">
+          <p className="dot-label">Who we work with</p>
+          <h2>From AI startups and healthcare platforms to university research teams — we build for people who need software that does real work.</h2>
+        </div>
+        <p className="clients-caption" id="clients-heading">Clients we’ve built for</p>
+        <div className="marquee client-marquee">
+          <ul className="marquee-track">
+            {loop.map((c, i) => (
+              <li key={i} aria-hidden={i >= clients.length ? true : undefined}>
+                <span className="client-name"><strong>{c.name}</strong><small>{c.detail}</small></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }

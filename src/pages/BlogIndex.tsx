@@ -25,7 +25,7 @@ const BlogIndex = () => {
   const [first, ...rest] = list;
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -44,26 +44,19 @@ const BlogIndex = () => {
       />
       <Navbar />
       <main id="main-content">
-        <section className="relative overflow-hidden px-6 pb-20 pt-36">
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4">
+        <section className="wrap page-top">
+          <div className="panel service-hero">
             <Breadcrumbs items={crumbs} />
-            <h1 className="mb-7 max-w-5xl text-balance font-display text-4xl font-bold leading-[1.04] tracking-tighter text-foreground md:text-6xl lg:text-7xl">
-              {category ? category.name : "Engineering notes on AI"}{" "}
-              <span className="font-serif text-[1.08em] font-normal">{category ? "articles." : "& software."}</span>
-            </h1>
-            <p className="mb-10 max-w-2xl text-base leading-relaxed text-foreground/60 md:text-xl">
+            <h1 className="page-title">{category ? `${category.name} articles.` : "Engineering notes on AI & software."}</h1>
+            <p className="lead">
               {category
                 ? category.description
                 : "Practical guides on AI agents, generative AI, MVPs, custom software, SaaS and manufacturing software — costs, architecture and lessons from the systems we build."}
             </p>
-
             {activeCategories().length > 1 && (
-              <nav aria-label="Blog categories">
-                <ul className="flex flex-wrap gap-2.5">
-                  <li>
-                    <CategoryChip to="/blog" label="All" active={!category} />
-                  </li>
+              <nav aria-label="Blog categories" className="chip-row">
+                <ul>
+                  <li><CategoryChip to="/blog" label="All" active={!category} /></li>
                   {activeCategories().map((c) => (
                     <li key={c.slug}>
                       <CategoryChip to={`/blog/category/${c.slug}`} label={c.name} active={category?.slug === c.slug} />
@@ -75,28 +68,20 @@ const BlogIndex = () => {
           </div>
         </section>
 
-        <section className="relative px-6 pb-28">
-          <div className="mx-auto max-w-7xl px-4">
-            {list.length === 0 ? (
-              <p className="text-foreground/60">The first articles are on their way.</p>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2">
-                {first && <BlogCard post={first} featured />}
-                {rest.map((p) => (
-                  <BlogCard key={p.slug} post={p} />
-                ))}
-              </div>
-            )}
-            {category && (
-              <p className="mt-12 text-sm text-foreground/55">
-                Need help with this?{" "}
-                <Link to={category.link.to} className="font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
-                  See our {category.link.label.toLowerCase()} services
-                </Link>
-                .
-              </p>
-            )}
-          </div>
+        <section className="wrap section-gap">
+          {list.length === 0 ? (
+            <p className="copy">The first articles are on their way.</p>
+          ) : (
+            <div className="blog-grid">
+              {first && <BlogCard post={first} featured />}
+              {rest.map((p) => <BlogCard key={p.slug} post={p} />)}
+            </div>
+          )}
+          {category && (
+            <p className="section-footnote">
+              Need help with this? <Link to={category.link.to} className="inline-link">See our {category.link.label.toLowerCase()} services</Link>.
+            </p>
+          )}
         </section>
 
         <CTASection />
@@ -107,15 +92,7 @@ const BlogIndex = () => {
 };
 
 const CategoryChip = ({ to, label, active }: { to: string; label: string; active: boolean }) => (
-  <Link
-    to={to}
-    aria-current={active ? "page" : undefined}
-    className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors duration-300 ${
-      active
-        ? "border-foreground bg-foreground text-background"
-        : "border-foreground/15 text-foreground/65 hover:border-foreground/40 hover:text-foreground"
-    }`}
-  >
+  <Link to={to} aria-current={active ? "page" : undefined} className={`chip${active ? " is-active" : ""}`}>
     {label}
   </Link>
 );

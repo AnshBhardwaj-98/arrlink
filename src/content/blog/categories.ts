@@ -57,6 +57,13 @@ export const blogCategories: BlogCategory[] = [
       "Manufacturing data ontologies, ERP integration, T&A automation, traceability and AI on the factory floor.",
     link: { to: "/services/custom-software-development", label: "Custom software development" },
   },
+  {
+    slug: "seo",
+    name: "SEO",
+    description:
+      "Technical SEO for modern websites and web apps: rendering, Core Web Vitals, structured data and visibility in Google and AI search.",
+    link: { to: "/services/seo-services", label: "SEO services" },
+  },
 ];
 
 export const blogCategoryBySlug = (slug: string) => blogCategories.find((c) => c.slug === slug);

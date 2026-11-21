@@ -38,8 +38,8 @@ export default function Contact() {
             setLoading(false);
         }
     };
-    return <><Navbar /><main id="main-content" className="wrap contact-layout section">
-    <div className="contact-intro"><p className="eyebrow">LET’S START A CONVERSATION</p><h1>What are you<br />thinking <span>about?</span></h1><p>A product idea, a workflow that needs fixing, or a platform ready for its next chapter. Tell us a little about it.</p><a className="text-link" href="mailto:info@arrlink.com"><Mail size={18}/> info@arrlink.com <ArrowUpRight size={16}/></a><div className="contact-next"><p className="eyebrow">WHAT HAPPENS NEXT</p><ol><li><span>01</span> We read through your project details.</li><li><span>02</span> We get in touch to understand your goals.</li><li><span>03</span> Together, we work out a practical next step.</li></ol></div></div>
+    return <><Navbar /><main id="main-content" className="wrap contact-layout page-top">
+    <div className="contact-intro"><p className="dot-label">Let’s start a conversation</p><h1>What are you thinking about?</h1><p>A product idea, a workflow that needs fixing, or a platform ready for its next chapter. Tell us a little about it.</p><a className="text-link" href="mailto:info@arrlink.com"><Mail size={18}/> info@arrlink.com <ArrowUpRight size={16}/></a><div className="contact-next"><p className="eyebrow">What happens next</p><ol><li><span>01</span> We read through your project details.</li><li><span>02</span> We get in touch to understand your goals.</li><li><span>03</span> Together, we work out a practical next step.</li></ol></div></div>
     <div className="contact-panel">{submitted ? <div className="contact-success" role="status"><CheckCircle2 size={44}/><h2>Inquiry Received</h2><p>Thanks for sharing your idea. Our team will review your details and get in touch.</p><button className="button" onClick={() => setSubmitted(false)}>Send another message <ArrowUpRight size={17}/></button></div> :
             <form onSubmit={handleSubmit} aria-busy={loading}>
         <h2>Tell us about your project.</h2><p>Fields marked * are required.</p>

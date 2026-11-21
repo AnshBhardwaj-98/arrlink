@@ -5,11 +5,19 @@ compact corners, spacing and accessible inputs. Framework and application-shell
 examples in that document target a Wails/Vue desktop app; this marketing site
 retains React/Vite, its navigation and its light theme.
 
-- Use semantic colors from `src/index.css`; map Tailwind utilities through
-  `tailwind.config.ts`. Warm neutral surfaces, charcoal text and orange actions.
-- Use the system sans-serif stack for headings and body text. No remote fonts.
-  Body copy and form inputs are 16px; supporting labels are at least 12px.
-- Use a 4px base radius, restrained borders, explicit labels and visible focus.
+- Studio layout: grey canvas (`#e5e9eb`), white panels with 32px radius
+  (`.panel`, `.panel-bleed`), black ink, pink (`#ea4c89`) used sparingly as an
+  accent. Tokens live in `src/index.css`; Tailwind maps through
+  `tailwind.config.ts`.
+- Sections open with a split header: a dot label on the left (`.dot-label`)
+  and a medium-weight statement heading on the right (`.split-head`).
+- Type is Plus Jakarta Sans, self-hosted via `@fontsource-variable`. Headings
+  use weight 500 with tight tracking. Body copy and inputs are 16px.
+- Buttons are pills: black (`.button`), grey (`.button-soft`), white
+  (`.button-light`). Icon actions are 44px circles (`.circle-button`).
+- Motion: hero panel settles into a card on scroll, word and line reveals in
+  the hero, marquees, and `.reveal` fade-ups (hidden only once `html.js` is
+  set, so prerendered pages stay readable).
 - Keep mobile layouts free of horizontal overflow. Reduce columns before
   shrinking text. Respect reduced motion preferences.
 - The same `public/brand-mark.svg` powers the navigation, footer and favicon.

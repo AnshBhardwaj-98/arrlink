@@ -1,3 +1,31 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-export default function CTASection() { return <section className="cta-section"><div className="wrap cta-inner"><div><p className="eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let’s make<br />it happen<span>.</span></h2><p>A new idea, an existing product, or a problem worth solving.<br />We’d love to hear about it.</p><Link className="button button-light" to="/contact">Tell us about your project <ArrowUpRight size={18}/></Link></div><span className="cta-symbol" aria-hidden="true">↗</span></div></section>; }
+
+const steps = ["We read through your project details.", "We get in touch to understand your goals.", "Together, we work out a practical next step."];
+
+export default function CTASection() {
+  return (
+    <section className="wrap section-gap" aria-labelledby="cta-heading">
+      <div className="split-head on-canvas reveal">
+        <p className="dot-label">Contact us</p>
+        <h2>The right partner at the right moment changes what you can build.</h2>
+      </div>
+      <div className="panel cta-grid reveal">
+        <div>
+          <span className="pill-tag">Start a conversation</span>
+          <h2 id="cta-heading">Tell us about your next step.</h2>
+        </div>
+        <div>
+          <p className="eyebrow">What happens next</p>
+          <ol className="cta-steps">
+            {steps.map((s, i) => <li key={s}><span>0{i + 1}</span>{s}</li>)}
+          </ol>
+          <div className="cta-actions">
+            <Link className="button" to="/contact">Tell us about your project <ArrowUpRight size={18} /></Link>
+            <a className="email" href="mailto:info@arrlink.com">info@arrlink.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

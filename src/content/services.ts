@@ -393,6 +393,78 @@ export const services: Service[] = [
       },
     ],
   },
+  {
+    slug: "seo-services",
+    name: "SEO Services",
+    keyword: "seo services company",
+    metaTitle: "SEO Services for Websites & SaaS Products | ArrLink",
+    metaDescription:
+      "Technical SEO, on-page optimization, content strategy and AI search visibility from a team that also builds the software, so fixes ship in the code, not in a report.",
+    h1: "SEO services that fix",
+    h1Accent: "the site itself.",
+    summary:
+      "Technical SEO, on-page optimization, content strategy and AI search visibility, carried out by engineers who can ship the fixes directly in your codebase.",
+    intro: [
+      "Most SEO problems are engineering problems: pages search engines can't render, slow load times, broken internal links, missing structured data, duplicate URLs. An audit that lists them is only useful if someone actually fixes them.",
+      "ArrLink is a software development company, so our SEO work doesn't stop at recommendations. We audit your site, prioritize what matters for traffic and leads, and implement the changes in your code, CMS or framework ourselves, or alongside your developers.",
+      "We cover the full picture: technical health, on-page optimization, content planning around real search intent, and visibility in AI-powered search such as Google AI Overviews, ChatGPT and Perplexity.",
+      "Every recommendation comes with the reason behind it and how we'll measure it, using your own Search Console and analytics data rather than vanity metrics.",
+    ],
+    deliverables: [
+      { title: "Technical SEO audit & fixes", desc: "Crawlability, indexing, rendering, redirects, canonical tags, sitemaps and robots rules, fixed in the code rather than left in a spreadsheet." },
+      { title: "Core Web Vitals & performance", desc: "Faster loading, stable layouts and responsive interactions, improved where it counts in your front end and hosting." },
+      { title: "On-page optimization", desc: "Titles, meta descriptions, headings, internal linking and page structure aligned with what people actually search for." },
+      { title: "Structured data", desc: "Schema markup for your organization, services, articles, products and FAQs, validated against Google's rich result requirements." },
+      { title: "Content strategy", desc: "Keyword research, topic clusters and content briefs that map search intent to the pages your business needs." },
+      { title: "AI search visibility", desc: "Make your content easy for AI search tools to crawl, understand and cite, alongside traditional rankings." },
+    ],
+    useCases: [
+      { title: "SaaS products", desc: "Grow sign-ups from search with feature, use-case and comparison pages built on a healthy technical base." },
+      { title: "Service businesses", desc: "Get found for the services and locations your customers search for." },
+      { title: "Sites after a redesign or migration", desc: "Recover lost traffic from broken redirects, changed URLs and indexing problems." },
+      { title: "JavaScript-heavy web apps", desc: "Fix rendering and indexing issues in React, Next.js and other single-page applications." },
+    ],
+    process: [
+      { title: "Audit", desc: "We crawl the site and review Search Console, analytics and your current rankings to find what's holding you back." },
+      { title: "Prioritize", desc: "We rank issues by likely impact and effort, so the first fixes are the ones that matter most." },
+      { title: "Implement", desc: "We ship technical and on-page fixes directly, or hand your team precise, ready-to-merge changes." },
+      { title: "Create & optimize content", desc: "We plan and improve pages around search intent, with internal links that tie them together." },
+      { title: "Measure & iterate", desc: "Regular reports on indexing, rankings, traffic and leads, and an updated plan for what comes next." },
+    ],
+    stack: ["Google Search Console", "Google Analytics 4", "PageSpeed Insights", "Lighthouse", "Schema.org / JSON-LD", "XML sitemaps", "Next.js / React SEO", "Headless CMS"],
+    whyUs: [
+      { title: "Engineers, not just advisers", desc: "We fix rendering, performance and structured data in the code ourselves, instead of handing you a list of tickets." },
+      { title: "Built for modern web apps", desc: "We understand how React, Next.js and single-page apps are crawled and rendered, and how to make them search-friendly." },
+      { title: "Honest measurement", desc: "No guaranteed rankings. Clear goals, your own data, and reporting tied to traffic and leads." },
+    ],
+    projectIds: [],
+    faqs: [
+      {
+        q: "What do your SEO services include?",
+        a: "Technical SEO audits and fixes, Core Web Vitals and performance work, on-page optimization, structured data, content strategy and AI search visibility. You can start with an audit or have us handle SEO on an ongoing basis.",
+      },
+      {
+        q: "Do you implement the fixes or only recommend them?",
+        a: "We implement them. Because we're a software development team, we can make technical and on-page changes directly in your codebase or CMS, or work alongside your developers.",
+      },
+      {
+        q: "How long does SEO take to show results?",
+        a: "Technical fixes can be picked up as soon as search engines recrawl your pages, but meaningful traffic growth usually takes several months and depends on your site, your competition and how much content work is involved. We set measurable goals up front and report on them regularly.",
+      },
+      {
+        q: "Can you guarantee first-page rankings?",
+        a: "No, and you should be careful with anyone who does. Rankings depend on search engines and competitors. What we commit to is fixing what's holding your site back and measuring progress with your own Search Console and analytics data.",
+      },
+      {
+        q: "Can you do SEO for a React or Next.js site?",
+        a: "Yes. We regularly work with JavaScript frameworks and know how to handle server rendering, prerendering, metadata, sitemaps and structured data so those sites can be crawled and indexed properly.",
+      },
+      {
+        q: "What is AI search optimization?",
+        a: "It's making your content easy for AI-powered search tools such as Google AI Overviews, ChatGPT and Perplexity to find, understand and cite, through clear structure, accurate facts and crawl access, alongside traditional SEO.",
+      },
+    ],
+  },
 ];
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
