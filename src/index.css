@@ -1230,6 +1230,74 @@ body:has(.hero-stage) .site-header:not(.is-scrolled):not(.is-open) .circle-butto
   letter-spacing: -0.035em;
 }
 
+/* ---------- Legal & 404 ---------- */
+.service-hero .legal-title {
+  margin-top: 28px;
+}
+.legal-body {
+  display: grid;
+}
+.legal-section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.legal-section:first-child {
+  padding-top: 0;
+}
+.legal-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.legal-section .num {
+  font-size: 15px;
+  font-weight: 500;
+}
+.legal-section h2 {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.legal-section p {
+  margin-top: 14px;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3a3a3a;
+}
+.not-found {
+  position: relative;
+  overflow: hidden;
+  padding-block: 64px 72px;
+}
+.not-found .page-title {
+  margin-top: 28px;
+  position: relative;
+  max-width: 14ch;
+}
+.not-found .lead {
+  max-width: 40ch;
+}
+.not-found .lead,
+.not-found .button-row {
+  position: relative;
+}
+.not-found-code {
+  position: absolute;
+  right: -0.04em;
+  bottom: -0.2em;
+  font-size: clamp(160px, 22vw, 320px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--canvas);
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ---------- Technology ---------- */
 .technology-grid {
   display: grid;
@@ -1783,6 +1851,8 @@ body:has(.hero-stage) .site-header:not(.is-scrolled):not(.is-open) .circle-butto
   .desktop-nav { gap: 26px; }
   .technology-grid, .process-grid, .feature-grid, .feature-grid.four, .blog-grid.three { grid-template-columns: repeat(2, 1fr); }
   .post-layout { grid-template-columns: 1fr; }
+  .legal-section { grid-template-columns: 1fr; gap: 8px; }
+  .not-found-code { display: none; }
   .post-toc { display: none; }
   .footer-top { grid-template-columns: repeat(3, 1fr); }
   .footer-top > div:last-child { grid-column: 1 / -1; }
