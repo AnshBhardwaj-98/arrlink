@@ -5,5 +5,5 @@
 - [Home](https://www.arrlink.com/): Services, selected projects and our process.
 - [Services](https://www.arrlink.com/services): Custom software, SaaS, MVP, AI development and SEO services.
 - [About](https://www.arrlink.com/about): Our collaborative approach.
-- [Insights](https://www.arrlink.com/blog): Engineering articles.
+- [Blog](https://blog.arrlink.com): Engineering articles.
 - [Contact](https://www.arrlink.com/contact): Discuss a project or email info@arrlink.com.

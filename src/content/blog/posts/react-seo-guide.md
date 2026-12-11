@@ -1,6 +1,6 @@
 ---
 title: "React SEO: How to Make a React Website Visible to Google and AI Search"
-metaTitle: "React SEO: Make Your Site Visible to Google and AI | ArrLink"
+metaTitle: "ArrLink | React SEO: Make Your Site Visible to Google and AI"
 description: "React SEO for founders: why client-rendered React sites go unseen by Google and AI search, which rendering fix to choose, and how to test your own site."
 keyword: "React SEO"
 category: seo

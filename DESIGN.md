@@ -5,10 +5,10 @@ compact corners, spacing and accessible inputs. Framework and application-shell
 examples in that document target a Wails/Vue desktop app; this marketing site
 retains React/Vite, its navigation and its light theme.
 
-- Studio layout: grey canvas (`#e5e9eb`), white panels with 32px radius
-  (`.panel`, `.panel-bleed`), black ink, pink (`#ea4c89`) used sparingly as an
-  accent. Tokens live in `src/index.css`; Tailwind maps through
-  `tailwind.config.ts`.
+- Studio layout: warm cream canvas (`#f4f1e9`), white panels with 32px radius
+  (`.panel`, `.panel-bleed`), warm charcoal ink (`#191715`), and burnt orange
+  (`#c14d23`, matching `public/brand-mark.svg`) used as the brand accent. Tokens
+  live in `src/index.css`; Tailwind maps through `tailwind.config.ts`.
 - Sections open with a split header: a dot label on the left (`.dot-label`)
   and a medium-weight statement heading on the right (`.split-head`).
 - Type pairs self-hosted Fontsource families: **Bricolage Grotesque** for display headings

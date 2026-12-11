@@ -26,7 +26,7 @@ export const services: Service[] = [
     slug: "ai-agent-development",
     name: "AI Agent Development",
     keyword: "AI agent development company",
-    metaTitle: "AI Agent Development Company | Custom AI Agents | ArrLink",
+    metaTitle: "ArrLink | AI Agent Development Company & Custom AI Agents",
     metaDescription:
       "AI agent development company building custom AI agents, chatbots and voice agents that automate support, sales and operations. Serving India & global clients.",
     h1: "AI agent development company for",
@@ -83,7 +83,7 @@ export const services: Service[] = [
       { title: "Model-agnostic", desc: "We pick the right model for accuracy, latency and cost — including private, self-hosted models when your data can't leave your infrastructure." },
       { title: "You own everything", desc: "Source code, prompts, evaluation sets and infrastructure are yours. No per-seat licensing, no lock-in." },
     ],
-    projectIds: ["conectdesk", "krinos-ai"],
+    projectIds: ["manufacturing-platform", "krinos-ai"],
     faqs: [
       {
         q: "What is an AI agent and how is it different from a chatbot?",
@@ -111,7 +111,7 @@ export const services: Service[] = [
     slug: "ai-mvp-development",
     name: "AI MVP Development",
     keyword: "AI MVP development company",
-    metaTitle: "AI MVP Development Company for Startups | ArrLink",
+    metaTitle: "ArrLink | AI MVP Development Company for Startups",
     metaDescription:
       "Launch your AI MVP in 4–8 weeks. ArrLink is an MVP development company for startups: strategy, design, AI and engineering in one senior team.",
     h1: "AI MVP development for founders who",
@@ -146,7 +146,7 @@ export const services: Service[] = [
     ],
     stack: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "Supabase", "Stripe & Razorpay", "Claude / GPT / Gemini APIs", "Vercel", "AWS", "PostHog", "Sentry"],
     whyUs: [
-      { title: "We've built AI products ourselves", desc: "Including ConectDesk, our multi-tenant AI omnichannel support desk — we know what it takes to ship AI to real users." },
+      { title: "We've shipped production AI", desc: "From healthcare diagnostics to manufacturing automation — we know what it takes to ship AI to real users." },
       { title: "Senior team, no hand-offs", desc: "The people who scope your MVP are the people who build it. No junior bench, no telephone game." },
       { title: "Built to keep, not to rewrite", desc: "Clean architecture and documentation mean your MVP becomes version 1, not a throwaway prototype." },
     ],
@@ -178,7 +178,7 @@ export const services: Service[] = [
     slug: "generative-ai-development",
     name: "Generative AI Development",
     keyword: "generative AI development services",
-    metaTitle: "Generative AI Development Services | LLM & RAG | ArrLink",
+    metaTitle: "ArrLink | Generative AI Development Services (LLM & RAG)",
     metaDescription:
       "Generative AI development services: custom LLM apps, RAG copilots, fine-tuning and private AI deployments built for accuracy and scale.",
     h1: "Generative AI development services built for",
@@ -217,7 +217,7 @@ export const services: Service[] = [
       { title: "Measured, not guessed", desc: "Every release is scored against an evaluation set, so you see accuracy and cost numbers instead of anecdotes." },
       { title: "Your data stays yours", desc: "Private deployments, no training on your data, and architecture designed around your compliance requirements." },
     ],
-    projectIds: ["conectdesk", "krinos-ai", "mythyaverse-ecg"],
+    projectIds: ["manufacturing-platform", "krinos-ai", "mythyaverse-ecg"],
     faqs: [
       {
         q: "What are generative AI development services?",
@@ -245,7 +245,7 @@ export const services: Service[] = [
     slug: "custom-software-development",
     name: "Custom Software Development",
     keyword: "custom software development company",
-    metaTitle: "Custom Software Development Company | ArrLink",
+    metaTitle: "ArrLink | Custom Software Development Company",
     metaDescription:
       "Custom software development company building web platforms, internal tools and enterprise systems around your workflow, at the speed of packaged software.",
     h1: "Custom software development company for",
@@ -285,7 +285,7 @@ export const services: Service[] = [
       { title: "Architecture first", desc: "Every system starts with a deliberate data model and APIs designed to evolve without breaking." },
       { title: "No lock-in", desc: "You own the code and infrastructure, with documentation your team can work from." },
     ],
-    projectIds: ["conectdesk", "krinos-ai", "sharda-fake-reviews"],
+    projectIds: ["manufacturing-platform", "krinos-ai", "sharda-fake-reviews"],
     faqs: [
       {
         q: "What is custom software development?",
@@ -321,7 +321,7 @@ export const services: Service[] = [
     slug: "saas-development",
     name: "SaaS Development",
     keyword: "SaaS development company",
-    metaTitle: "SaaS Development Company & Product Services | ArrLink",
+    metaTitle: "ArrLink | SaaS Development Company & Product Services",
     metaDescription:
       "ArrLink is a SaaS development company building multi-tenant SaaS products with billing, auth, analytics and AI features — from MVP to scale. Free strategy call.",
     h1: "SaaS development company for products",
@@ -357,11 +357,11 @@ export const services: Service[] = [
     ],
     stack: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "Redis", "Stripe", "Razorpay", "Auth0 / Clerk", "AWS", "Vercel", "Docker", "PostHog"],
     whyUs: [
-      { title: "We've built SaaS platforms", desc: "Including ConectDesk — a multi-tenant AI omnichannel support desk built and operated by ArrLink." },
+      { title: "We've built multi-tenant platforms", desc: "Including a multi-tenant manufacturing ERP overlay platform built on a 300+ table data ontology." },
       { title: "Platform done right early", desc: "Tenancy, billing and permissions designed up front, so growth doesn't force a rewrite." },
       { title: "AI with healthy margins", desc: "We design AI features with caching, model routing and usage limits so they stay profitable." },
     ],
-    projectIds: ["conectdesk", "krinos-ai"],
+    projectIds: ["manufacturing-platform", "krinos-ai"],
     faqs: [
       {
         q: "What does a SaaS development company do?",
@@ -397,7 +397,7 @@ export const services: Service[] = [
     slug: "seo-services",
     name: "SEO Services",
     keyword: "seo services company",
-    metaTitle: "SEO Services for Websites & SaaS Products | ArrLink",
+    metaTitle: "ArrLink | SEO Services for Websites & SaaS Products",
     metaDescription:
       "Technical SEO, on-page optimization, content strategy and AI search visibility from a team that also builds the software, so fixes ship in the code, not in a report.",
     h1: "SEO services that fix",

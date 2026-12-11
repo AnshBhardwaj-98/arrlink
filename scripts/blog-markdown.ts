@@ -116,7 +116,7 @@ export function compilePost(source: string, file: string): { meta: PostMeta; htm
   const description = str("description")!;
   const keyword = str("keyword")!;
   const category = str("category")!;
-  const metaTitle = str("metaTitle", false) ?? `${title} | ArrLink`;
+  const metaTitle = str("metaTitle", false) ?? `ArrLink | ${title}`;
 
   if (title.length > 80) fail(`"title" is ${title.length} characters; keep it under 80`);
   if (metaTitle.length > 70) {

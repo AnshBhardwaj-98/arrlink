@@ -31,7 +31,7 @@ a partner to build AI or software. Every post should earn their trust and point 
 ## 3. Write
 
 Front matter:
-- `title` — the H1, primary keyword near the start, under 80 characters. `<title>` becomes `title | ArrLink` and
+- `title` — the H1, primary keyword near the start, under 80 characters. `<title>` becomes `ArrLink | <title>` and
   must be ≤ 70 characters; add a shorter `metaTitle` if needed.
 - `description` — 120–160 characters, contains the keyword, says what the reader gets.
 - `keyword`, `category`, `date` (today), `tags`, and **`draft: true`** — the user publishes by removing it.

@@ -12,17 +12,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "conectdesk",
-    client: "ArrLink product",
-    title: "ConectDesk — AI omnichannel support desk",
-    category: "AI Agents · SaaS",
-    description:
-      "A multi-tenant support desk that puts WhatsApp, Instagram, Messenger, Telegram, email, live chat and phone calls in one inbox — with an AI assistant that summarises calls, fills in lead details and replies in the customer's Hinglish.",
-    stack: ["Go", "Vue 3", "WhatsApp Cloud API", "Exotel voice", "Multi-tenant"],
-    href: "https://conectdesk.io",
-    hrefLabel: "conectdesk.io",
-  },
-  {
     id: "manufacturing-platform",
     client: "Manufacturing client",
     title: "Manufacturing data ontology & ERP overlay platform",

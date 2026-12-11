@@ -8,7 +8,7 @@ import { useSEO } from "@/hooks/use-seo";
 const shortcuts = [
   { to: "/services", label: "Services" },
   { to: "/#work", label: "Our work" },
-  { to: "/blog", label: "Blog" },
+  { to: "https://blog.arrlink.com", label: "Blog", external: true },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -39,12 +39,19 @@ const NotFound = () => {
         <section className="wrap section-gap">
           <div className="panel">
             <div className="service-rows">
-              {shortcuts.map((s, i) => (
-                <Link to={s.to} key={s.to} className="service-row">
-                  <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="name">{s.label}<ArrowRight size={24} strokeWidth={1.5} /></span>
-                </Link>
-              ))}
+              {shortcuts.map((s, i) =>
+                s.external ? (
+                  <a href={s.to} key={s.to} className="service-row">
+                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="name">{s.label}<ArrowRight size={24} strokeWidth={1.5} /></span>
+                  </a>
+                ) : (
+                  <Link to={s.to} key={s.to} className="service-row">
+                    <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="name">{s.label}<ArrowRight size={24} strokeWidth={1.5} /></span>
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </section>

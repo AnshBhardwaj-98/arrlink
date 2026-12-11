@@ -12,7 +12,7 @@ export default function Footer() {
             <Link to="/about">About us</Link>
             <Link to="/#work">Our work</Link>
             <Link to="/#technology">Technology</Link>
-            <Link to="/blog">Blog</Link>
+            <a href="https://blog.arrlink.com">Blog</a>
             <Link to="/contact">Contact</Link>
           </div>
           <div>

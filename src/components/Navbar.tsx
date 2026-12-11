@@ -7,7 +7,7 @@ const links = [
   { to: "/#work", label: "Our work" },
   { to: "/#technology", label: "Technology" },
   { to: "/about", label: "About us" },
-  { to: "/blog", label: "Blog" },
+  { to: "https://blog.arrlink.com", label: "Blog", external: true },
 ];
 
 export default function Navbar() {
@@ -40,9 +40,13 @@ export default function Navbar() {
               arrlink<span className="brand-dot">.</span>
             </Link>
             <nav className="desktop-nav" aria-label="Main navigation">
-              {links.map(l => (
-                <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined}>{l.label}</Link>
-              ))}
+              {links.map(l =>
+                l.external ? (
+                  <a key={l.to} href={l.to}>{l.label}</a>
+                ) : (
+                  <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined}>{l.label}</Link>
+                ),
+              )}
             </nav>
             <div className="nav-actions">
               <button
@@ -60,11 +64,17 @@ export default function Navbar() {
           {open && (
             <div id="site-menu" className="menu-panel">
               <nav aria-label="Site menu">
-                {[{ to: "/", label: "Home" }, ...links, { to: "/contact", label: "Contact" }].map((l, i) => (
-                  <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
-                    <span>0{i + 1}</span>{l.label}
-                  </Link>
-                ))}
+                {[{ to: "/", label: "Home" }, ...links, { to: "/contact", label: "Contact" }].map((l, i) =>
+                  "external" in l && l.external ? (
+                    <a key={l.to} href={l.to} onClick={() => setOpen(false)}>
+                      <span>0{i + 1}</span>{l.label}
+                    </a>
+                  ) : (
+                    <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
+                      <span>0{i + 1}</span>{l.label}
+                    </Link>
+                  ),
+                )}
               </nav>
               <div className="menu-aside">
                 <p>Custom software, SaaS products and practical AI for founders and growing businesses.</p>

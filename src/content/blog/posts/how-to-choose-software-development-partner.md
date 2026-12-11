@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Software Development Partner: A US Buyer’s Guide"
-metaTitle: "How to Choose a Software Development Partner | ArrLink"
+metaTitle: "ArrLink | How to Choose a Software Development Partner"
 description: "Choose a software development partner with a practical US buyer’s checklist covering project scope, technical fit, communication, proposals, and handover."
 keyword: "how to choose a software development partner"
 category: custom-software
@@ -42,9 +42,9 @@ Useful questions include:
 4. Can you show a public product, a permitted walkthrough, or an anonymized example?
 5. What changed after launch, and how was that handled?
 
-For example, ArrLink’s portfolio includes [ConectDesk](https://conectdesk.io), our multi-tenant AI omnichannel support desk. A buyer considering an AI product could use that example to ask about channel integrations, AI summarization, and multi-tenant data isolation. A buyer planning an internal operations tool should also ask for examples involving permissions, integrations, and business data.
+For example, ArrLink’s portfolio includes a multi-tenant manufacturing data ontology and ERP overlay platform as well as AI diagnostic work for Krinos AI. A buyer considering an AI product could use those examples to ask about workflow automation, model evaluation, and compliance boundaries. A buyer planning an internal operations tool should also ask for examples involving permissions, ERP integrations, and business data.
 
-A live product lets you explore the experience, but it does not establish who built every feature. Ask the prospective partner to explain their contribution. You can review [ArrLink’s client projects and our own product](/#work) with that distinction in mind.
+A live product lets you explore the experience, but it does not establish who built every feature. Ask the prospective partner to explain their contribution. You can review [ArrLink’s selected client projects](/#work) with that distinction in mind.
 
 ## Ask why the proposed technology fits your business
 

@@ -5,8 +5,8 @@
 # H1 of the page. Put the primary keyword near the start. Under 80 characters.
 title: "How Much Does It Cost to Build an AI Agent in 2026?"
 
-# Optional. The <title> shown in Google. Defaults to "<title> | ArrLink" and must stay ≤ 70 characters.
-# metaTitle: "AI Agent Development Cost in 2026 | ArrLink"
+# Optional. The <title> shown in Google. Defaults to "ArrLink | <title>" and must stay ≤ 70 characters.
+# metaTitle: "ArrLink | AI Agent Development Cost in 2026"
 
 # The search snippet. 120–160 characters, includes the primary keyword, says what the reader gets.
 description: "What AI agent development really costs in 2026, what drives the price, and how to scope a first agent that pays for itself."
