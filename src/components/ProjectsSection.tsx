@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "@/content/projects";
 
-const labels: Record<string, string> = { "imagine-bo": "imagine.bo", "conectdesk": "ConectDesk", "manufacturing-platform": "Connected operations", "krinos-ai": "Krinos AI", "mythyaverse-ecg": "Signal → insight", "sharda-fake-reviews": "Logs, not looks." };
+const labels: Record<string, string> = { "conectdesk": "ConectDesk", "manufacturing-platform": "Connected operations", "krinos-ai": "Krinos AI", "mythyaverse-ecg": "Signal → insight", "sharda-fake-reviews": "Logs, not looks." };
 const symbols = ["✷", "↗", "⌘"];
 
 export const ProjectCard = ({ p, index }: { p: Project; index: number }) => (
@@ -32,7 +32,7 @@ export default function ProjectsSection() {
     <section id="work" className="wrap section-gap">
       <div className="split-head on-canvas reveal">
         <p className="dot-label">Selected work</p>
-        <h2>Ideas made real — client projects and our own product, ConectDesk.</h2>
+        <h2>Ideas made real — client projects and our own product, <span className="font-serif">ConectDesk.</span></h2>
       </div>
       <div className="panel">
         <div className="work-list">

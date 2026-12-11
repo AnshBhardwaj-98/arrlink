@@ -1,5 +1,4 @@
 const clients = [
-  { name: "Synergylabs", detail: "Imagine.bo · AI app builder" },
   { name: "Krinos AI", detail: "Dental diagnostics platform" },
   { name: "Mythyaverse", detail: "ECG prediction system" },
   { name: "Sharda University", detail: "Fake-review detection" },

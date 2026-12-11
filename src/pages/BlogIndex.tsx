@@ -47,7 +47,7 @@ const BlogIndex = () => {
         <section className="wrap page-top">
           <div className="panel service-hero">
             <Breadcrumbs items={crumbs} />
-            <h1 className="page-title">{category ? `${category.name} articles.` : "Engineering notes on AI & software."}</h1>
+            <h1 className="page-title">{category ? <>{category.name} <span className="font-serif">articles.</span></> : <>Engineering notes on <span className="font-serif">AI &amp; software.</span></>}</h1>
             <p className="lead">
               {category
                 ? category.description

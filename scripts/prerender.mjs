@@ -2,12 +2,12 @@
 // Crawlers and social previews get full content and per-page meta; the client hydrates on load.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const { render, routeMeta, SITE_URL, posts } = await import(
-  path.join(root, "dist-server", "entry-server.js")
+  pathToFileURL(path.join(root, "dist-server", "entry-server.js")).href
 );
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");

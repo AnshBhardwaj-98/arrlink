@@ -56,7 +56,7 @@ const ServiceDetail = () => {
         <section className="wrap page-top">
           <div className="panel service-hero">
             <Breadcrumbs items={[{ label: "Services", to: "/services" }, { label: service.name, to: `/services/${service.slug}` }]} />
-            <h1 className="page-title">{service.h1} {service.h1Accent}</h1>
+            <h1 className="page-title">{service.h1} <span className="font-serif">{service.h1Accent}</span></h1>
             <p className="lead">{service.summary}</p>
             <div className="button-row">
               <Link to="/contact" className="button">Book a free strategy call <ArrowUpRight size={17} /></Link>

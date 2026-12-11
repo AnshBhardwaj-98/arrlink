@@ -12,17 +12,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "imagine-bo",
-    client: "Synergylabs",
-    title: "Imagine.bo — prompt-to-production app builder",
-    category: "Generative AI · SaaS",
-    description:
-      "An AI platform that turns a single prompt into a fully deployed, production-ready application — from generated code to hosting.",
-    stack: ["LLM orchestration", "Code generation", "Cloud deployment"],
-    href: "https://www.imagine.bo",
-    hrefLabel: "imagine.bo",
-  },
-  {
     id: "conectdesk",
     client: "ArrLink product",
     title: "ConectDesk — AI omnichannel support desk",
@@ -30,8 +19,8 @@ export const projects: Project[] = [
     description:
       "A multi-tenant support desk that puts WhatsApp, Instagram, Messenger, Telegram, email, live chat and phone calls in one inbox — with an AI assistant that summarises calls, fills in lead details and replies in the customer's Hinglish.",
     stack: ["Go", "Vue 3", "WhatsApp Cloud API", "Exotel voice", "Multi-tenant"],
-    href: "https://desk.arrlink.com",
-    hrefLabel: "desk.arrlink.com",
+    href: "https://conectdesk.io",
+    hrefLabel: "conectdesk.io",
   },
   {
     id: "manufacturing-platform",

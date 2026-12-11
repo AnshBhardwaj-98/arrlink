@@ -34,7 +34,7 @@ const ServicesHub = () => {
         <section className="wrap page-top">
           <div className="panel service-hero">
             <Breadcrumbs items={[{ label: "Services", to: "/services" }]} />
-            <h1 className="page-title">Software that works for you.</h1>
+            <h1 className="page-title">Software that <span className="font-serif">works for you.</span></h1>
             <p className="lead">From a focused first release to the platform behind your business. We help you plan, design, build and improve software, with a clear path from idea to launch.</p>
           </div>
         </section>

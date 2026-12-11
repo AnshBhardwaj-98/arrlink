@@ -83,7 +83,7 @@ export const services: Service[] = [
       { title: "Model-agnostic", desc: "We pick the right model for accuracy, latency and cost — including private, self-hosted models when your data can't leave your infrastructure." },
       { title: "You own everything", desc: "Source code, prompts, evaluation sets and infrastructure are yours. No per-seat licensing, no lock-in." },
     ],
-    projectIds: ["conectdesk", "imagine-bo", "krinos-ai"],
+    projectIds: ["conectdesk", "krinos-ai"],
     faqs: [
       {
         q: "What is an AI agent and how is it different from a chatbot?",
@@ -146,11 +146,11 @@ export const services: Service[] = [
     ],
     stack: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "Supabase", "Stripe & Razorpay", "Claude / GPT / Gemini APIs", "Vercel", "AWS", "PostHog", "Sentry"],
     whyUs: [
-      { title: "We've built AI products ourselves", desc: "Including Imagine.bo, a platform that turns a prompt into a deployed application — we know what it takes to ship AI to real users." },
+      { title: "We've built AI products ourselves", desc: "Including ConectDesk, our multi-tenant AI omnichannel support desk — we know what it takes to ship AI to real users." },
       { title: "Senior team, no hand-offs", desc: "The people who scope your MVP are the people who build it. No junior bench, no telephone game." },
       { title: "Built to keep, not to rewrite", desc: "Clean architecture and documentation mean your MVP becomes version 1, not a throwaway prototype." },
     ],
-    projectIds: ["imagine-bo", "mythyaverse-ecg"],
+    projectIds: ["mythyaverse-ecg"],
     faqs: [
       {
         q: "How long does it take to build an MVP?",
@@ -217,7 +217,7 @@ export const services: Service[] = [
       { title: "Measured, not guessed", desc: "Every release is scored against an evaluation set, so you see accuracy and cost numbers instead of anecdotes." },
       { title: "Your data stays yours", desc: "Private deployments, no training on your data, and architecture designed around your compliance requirements." },
     ],
-    projectIds: ["conectdesk", "imagine-bo", "krinos-ai", "mythyaverse-ecg"],
+    projectIds: ["conectdesk", "krinos-ai", "mythyaverse-ecg"],
     faqs: [
       {
         q: "What are generative AI development services?",
@@ -285,7 +285,7 @@ export const services: Service[] = [
       { title: "Architecture first", desc: "Every system starts with a deliberate data model and APIs designed to evolve without breaking." },
       { title: "No lock-in", desc: "You own the code and infrastructure, with documentation your team can work from." },
     ],
-    projectIds: ["conectdesk", "imagine-bo", "krinos-ai", "sharda-fake-reviews"],
+    projectIds: ["conectdesk", "krinos-ai", "sharda-fake-reviews"],
     faqs: [
       {
         q: "What is custom software development?",
@@ -357,11 +357,11 @@ export const services: Service[] = [
     ],
     stack: ["React", "Next.js", "Node.js", "Python", "PostgreSQL", "Redis", "Stripe", "Razorpay", "Auth0 / Clerk", "AWS", "Vercel", "Docker", "PostHog"],
     whyUs: [
-      { title: "We've built SaaS platforms", desc: "Including Imagine.bo — a SaaS platform that generates and deploys complete applications from a prompt." },
+      { title: "We've built SaaS platforms", desc: "Including ConectDesk — a multi-tenant AI omnichannel support desk built and operated by ArrLink." },
       { title: "Platform done right early", desc: "Tenancy, billing and permissions designed up front, so growth doesn't force a rewrite." },
       { title: "AI with healthy margins", desc: "We design AI features with caching, model routing and usage limits so they stay profitable." },
     ],
-    projectIds: ["conectdesk", "imagine-bo", "krinos-ai"],
+    projectIds: ["conectdesk", "krinos-ai"],
     faqs: [
       {
         q: "What does a SaaS development company do?",

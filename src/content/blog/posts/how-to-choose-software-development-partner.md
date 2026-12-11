@@ -42,7 +42,7 @@ Useful questions include:
 4. Can you show a public product, a permitted walkthrough, or an anonymized example?
 5. What changed after launch, and how was that handled?
 
-For example, ArrLink’s portfolio includes work on [Imagine.bo](https://www.imagine.bo), the AI app-builder project listed under Synergylabs. A buyer considering an AI product could use that example to ask about orchestration, generated code, and deployment responsibilities. A buyer planning an internal operations tool should also ask for examples involving permissions, integrations, and business data.
+For example, ArrLink’s portfolio includes [ConectDesk](https://conectdesk.io), our multi-tenant AI omnichannel support desk. A buyer considering an AI product could use that example to ask about channel integrations, AI summarization, and multi-tenant data isolation. A buyer planning an internal operations tool should also ask for examples involving permissions, integrations, and business data.
 
 A live product lets you explore the experience, but it does not establish who built every feature. Ask the prospective partner to explain their contribution. You can review [ArrLink’s client projects and our own product](/#work) with that distinction in mind.
 

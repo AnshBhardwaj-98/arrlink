@@ -11,8 +11,10 @@ retains React/Vite, its navigation and its light theme.
   `tailwind.config.ts`.
 - Sections open with a split header: a dot label on the left (`.dot-label`)
   and a medium-weight statement heading on the right (`.split-head`).
-- Type is Plus Jakarta Sans, self-hosted via `@fontsource-variable`. Headings
-  use weight 500 with tight tracking. Body copy and inputs are 16px.
+- Type pairs self-hosted Fontsource families: **Bricolage Grotesque** for display headings
+  and wordmark (weight 500 with tight tracking), **Inter** for body copy, UI and inputs
+  (16px), **Instrument Serif** (italic `.font-serif`) for headline accents, and
+  **JetBrains Mono** for numbered markers, eyebrows, captions and code.
 - Buttons are pills: black (`.button`), grey (`.button-soft`), white
   (`.button-light`). Icon actions are 44px circles (`.circle-button`).
 - Motion: hero panel settles into a card on scroll, word and line reveals in

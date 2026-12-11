@@ -15,7 +15,8 @@ import { parse as parseYaml } from "yaml";
 import type { Plugin } from "vite";
 import { blogCategories } from "../src/content/blog/categories";
 
-const POSTS_DIR = `${path.sep}src${path.sep}content${path.sep}blog${path.sep}posts${path.sep}`;
+// Vite normalizes module IDs to forward slashes on every OS (including Windows).
+const POSTS_DIR = "/src/content/blog/posts/";
 const WORDS_PER_MINUTE = 230;
 
 export type PostFaq = { q: string; a: string };
@@ -100,7 +101,7 @@ export function compilePost(source: string, file: string): { meta: PostMeta; htm
   const fm = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!fm) fail("missing front matter block (--- … ---) at the top of the file");
   const data = (parseYaml(fm![1]) ?? {}) as Record<string, unknown>;
-  const body = fm![2].trim();
+  const body = fm![2].replace(/\r\n/g, "\n").trim();
 
   const str = (key: string, required = true) => {
     const v = data[key];
@@ -199,7 +200,8 @@ export default function blogMarkdown(): Plugin {
     name: "arrlink-blog-markdown",
     enforce: "pre",
     transform(source, id) {
-      const [file, query = ""] = id.split("?");
+      const [rawFile, query = ""] = id.split("?");
+      const file = rawFile.replace(/\\/g, "/");
       if (!file.endsWith(".md") || !file.includes(POSTS_DIR)) return null;
       const { meta, html } = compilePost(source, file);
       const metaOnly = new URLSearchParams(query).has("meta");

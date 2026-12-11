@@ -8,7 +8,7 @@ claiming a US office, US customers, or unconfirmed working hours.
 
 ## Current pages
 
-- `/`: services, named clients, technologies, six projects, engagement options,
+- `/`: services, named clients, technologies, five projects, engagement options,
   delivery process and inquiry call to action.
 - `/services` and `/services/:slug`: capabilities and relevant project examples.
 - `/about`, `/contact`, `/blog`, published articles and active blog categories.
