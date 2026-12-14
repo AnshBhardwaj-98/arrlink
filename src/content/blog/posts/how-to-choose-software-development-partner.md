@@ -28,7 +28,7 @@ Before your first call, write down:
 
 For an order-management tool, an acceptance condition might be: an authorized user can import a sample order file, see invalid rows, correct them, and create orders without duplicates. That is more useful than an unexplained promise to deliver an “enterprise-ready platform.”
 
-If your workflow spans several systems, our [guide to manufacturing data ontologies](/blog/manufacturing-data-ontology) illustrates why agreeing on shared data definitions matters before building integrations.
+If your workflow spans several systems, agree on shared data definitions before building integrations, so every tool means the same thing by an order, an item or a shipment.
 
 ## Evaluate relevant projects and the team’s actual contribution
 
