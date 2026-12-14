@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "@/content/projects";
 
-const labels: Record<string, string> = { "manufacturing-platform": "Connected operations", "krinos-ai": "Krinos AI", "mythyaverse-ecg": "Signal → insight", "sharda-fake-reviews": "Logs, not looks." };
+const labels: Record<string, string> = { "krinos-ai": "Krinos AI", "mythyaverse-ecg": "Signal → insight", "sharda-fake-reviews": "Logs, not looks." };
 const symbols = ["✷", "↗", "⌘"];
 
 export const ProjectCard = ({ p, index }: { p: Project; index: number }) => (

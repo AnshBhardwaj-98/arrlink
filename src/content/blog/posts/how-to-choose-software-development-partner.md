@@ -42,7 +42,7 @@ Useful questions include:
 4. Can you show a public product, a permitted walkthrough, or an anonymized example?
 5. What changed after launch, and how was that handled?
 
-For example, ArrLink’s portfolio includes a multi-tenant manufacturing data ontology and ERP overlay platform as well as AI diagnostic work for Krinos AI. A buyer considering an AI product could use those examples to ask about workflow automation, model evaluation, and compliance boundaries. A buyer planning an internal operations tool should also ask for examples involving permissions, ERP integrations, and business data.
+For example, ArrLink’s portfolio includes AI diagnostic work for Krinos AI. A buyer considering an AI product could use that example to ask about workflow automation, model evaluation, and compliance boundaries. A buyer planning an internal operations tool should also ask for examples involving permissions, ERP integrations, and business data.
 
 A live product lets you explore the experience, but it does not establish who built every feature. Ask the prospective partner to explain their contribution. You can review [ArrLink’s selected client projects](/#work) with that distinction in mind.
 

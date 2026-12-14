@@ -12,15 +12,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "manufacturing-platform",
-    client: "Manufacturing client",
-    title: "Manufacturing data ontology & ERP overlay platform",
-    category: "Manufacturing · AI Agents",
-    description:
-      "A multi-tenant platform built on a 300+ table manufacturing data ontology that runs alongside the client's ERP — two-way sync with field-level ownership, AI that turns buyer e-mails into T&A updates, and full traceability from buyer PO to shipment.",
-    stack: ["PostgreSQL", "Go", "Next.js", "Claude", "ERP sync"],
-  },
-  {
     id: "krinos-ai",
     client: "Krinos AI",
     title: "AI-powered dental diagnostics platform",
